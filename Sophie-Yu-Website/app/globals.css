@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #17233c;
+  --muted: #627083;
+  --paper: #f8f6f0;
+  --white: #fffdfa;
+  --accent: #9b3f32;
+  --rule: #cfd3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+  align-items: center;
+  background: rgba(248, 246, 240, 0.95);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  gap: 40px;
+  justify-content: space-between;
+  min-height: 68px;
+  padding: 0 max(28px, calc((100vw - 1120px) / 2));
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+}
+.site-name { flex: 0 0 auto; font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 700; }
+nav { display: flex; gap: clamp(16px, 2.1vw, 30px); }
+nav a { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
+nav a:hover, nav a:focus-visible { color: var(--accent); }
+
+.page-shell { margin: 0 auto; max-width: 1080px; padding: 0 28px; }
+.masthead { border-bottom: 4px solid var(--ink); padding: 100px 0 42px; }
+.section-label { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; margin: 0 0 18px; text-transform: uppercase; }
+h1, h2, h3, .hello, .page-lead { font-family: Georgia, "Times New Roman", serif; }
+h1 { font-size: clamp(62px, 9vw, 118px); letter-spacing: -0.055em; line-height: 0.9; margin: 0; }
+h2 { font-size: clamp(38px, 5vw, 62px); font-weight: 400; letter-spacing: -0.04em; line-height: 1; margin: 0 0 40px; }
+
+.profile-grid { display: grid; gap: 68px; grid-template-columns: 290px minmax(0, 1fr); padding: 72px 0 96px; }
+.profile-photo { background: var(--white); display: block; height: auto; object-fit: cover; width: 100%; }
+.profile-meta { border-top: 1px solid var(--rule); margin-top: 22px; padding-top: 15px; }
+.profile-meta p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
+.profile-meta p:first-child { color: var(--ink); font-weight: 700; }
+.profile-links { display: grid; gap: 9px; margin-top: 24px; }
+.profile-links a { border-bottom: 1px solid var(--rule); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding-bottom: 7px; text-transform: uppercase; }
+.bio { max-width: 690px; }
+.bio p { font-size: 17px; line-height: 1.78; margin: 0 0 25px; }
+.bio .hello { color: var(--accent); font-size: clamp(27px, 3vw, 36px); line-height: 1.16; margin-bottom: 34px; white-space: nowrap; }
+.bio .research-statement {
+  border-left: 2px solid var(--accent);
+  color: #3f4858;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.62;
+  margin: 34px 0;
+  padding: 4px 0 4px 24px;
+}
+.text-link { border-bottom: 1px solid var(--accent); color: var(--accent); display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; padding-bottom: 5px; text-transform: uppercase; }
+
+.section-title-row { display: grid; gap: 68px; grid-template-columns: 290px 1fr; }
+.publication-list, .paper-list, .teaching-list { margin-left: 358px; }
+.teaching-list article { border-top: 1px solid var(--rule); display: grid; gap: 28px; grid-template-columns: 130px 1fr; padding: 25px 0; }
+.teaching-list article:last-child { border-bottom: 1px solid var(--rule); }
+.teaching-list time { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.teaching-role { align-items: center; display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 9px !important; }
+.teaching-role strong { background: var(--accent); color: var(--white); font-size: 10px; letter-spacing: 0.08em; padding: 6px 8px; text-transform: uppercase; }
+.teaching-role span { color: var(--accent); font-size: 11px; font-weight: 700; }
+
+.inner-page { min-height: calc(100vh - 168px); }
+.page-intro { border-bottom: 4px solid var(--ink); padding: 105px 0 55px; }
+.page-intro h1 { margin-bottom: 32px; }
+.page-lead { font-size: clamp(24px, 3vw, 36px); line-height: 1.35; margin: 0; max-width: 850px; }
+.research-page .page-intro h1, .teaching-page .page-intro h1 { font-size: clamp(58px, 8vw, 102px); }
+.research-interests, .teaching-interests, .hobbies-lead { color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-size: clamp(16px, 1.7vw, 19px); letter-spacing: -0.01em; line-height: 1.5; margin: 0; max-width: none; }
+.research-interests, .teaching-interests { white-space: nowrap; }
+.research-interests strong, .teaching-interests strong { color: var(--ink); font-weight: 700; }
+.content-section { border-bottom: 1px solid var(--rule); padding: 80px 0; }
+.two-column-section { display: grid; gap: 68px; grid-template-columns: 290px 1fr; }
+.interest-list { list-style: none; margin: 0; padding: 0; }
+.interest-list li { align-items: center; border-top: 1px solid var(--rule); display: grid; font-family: Georgia, "Times New Roman", serif; font-size: 23px; grid-template-columns: 55px 1fr; padding: 18px 0; }
+.interest-list li:last-child { border-bottom: 1px solid var(--rule); }
+.interest-list span, .research-card-copy > span { color: var(--accent); font-family: Arial, Helvetica, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; }
+
+.research-section-header { margin-bottom: 34px; }
+.research-section-header .section-label { margin-bottom: 12px; }
+.research-section-header h2 { font-size: clamp(30px, 4vw, 46px); margin: 0; max-width: 920px; text-align: left; }
+.research-page .publication-list, .research-page .paper-list { margin-left: 0; }
+.research-page .publication-list { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.publication-item { background: var(--white); border-top: 3px solid var(--ink); display: block; padding: 22px; }
+.publication-item:last-child { border-bottom: 0; }
+.publication-year { color: var(--accent); font-size: 12px; font-weight: 700; }
+.publication-item h3, .research-card h3, .teaching-list h3 { font-size: 17px; font-weight: 400; line-height: 1.38; margin: 12px 0 9px; }
+.publication-item p, .paper-list p, .teaching-list p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0; }
+.publication-item .venue { color: var(--ink); font-style: italic; }
+.publication-pdf-link { border-bottom: 1px solid var(--accent); color: var(--accent); display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.09em; margin-top: 14px; padding-bottom: 4px; text-transform: uppercase; }
+.review-grid, .research-page .paper-list { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.research-card { background: var(--white); display: grid; grid-template-columns: 145px 1fr; min-height: 176px; overflow: hidden; }
+.research-card figure { margin: 0; }
+.research-card img { display: block; height: 142px; object-fit: cover; width: 100%; }
+.research-card figcaption { color: var(--muted); font-size: 8px; line-height: 1.35; padding: 6px 8px; }
+.research-card figcaption a { border-bottom: 1px solid var(--rule); }
+.research-card-copy { align-self: center; padding: 20px 22px; }
+.research-card-copy > span { display: block; margin-bottom: 10px; }
+.research-card-copy > p { color: var(--muted); font-size: 12px; line-height: 1.45; margin: 0; }
+.research-card-copy .paper-status { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.research-card-copy .paper-note { font-size: 10px; font-style: italic; margin-top: 7px; }
+
+.prose h2 { font-size: clamp(36px, 4vw, 50px); }
+.teaching-page .prose h2 { font-size: clamp(18px, 3.5vw, 40px); white-space: nowrap; }
+.prose p { font-size: 17px; line-height: 1.75; margin: 0 0 22px; }
+
+.hobby-feature { align-items: center; display: grid; gap: clamp(44px, 6vw, 76px); grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr); padding: 80px 0 100px; }
+.hobby-gallery { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 210px) 225px; }
+.hobby-gallery figure { background: var(--white); margin: 0; overflow: hidden; position: relative; }
+.hobby-gallery-primary { grid-row: 1 / 3; }
+.hobby-gallery-wide { grid-column: 1 / -1; }
+.hobby-gallery img { display: block; height: 100%; object-fit: cover; transition: transform 350ms ease; width: 100%; }
+.hobby-gallery-primary img { object-position: center 24%; }
+.hobby-gallery figure:hover img { transform: scale(1.025); }
+.hobby-gallery figcaption { background: rgba(23, 35, 60, 0.82); bottom: 0; color: var(--white); font-size: 9px; left: 0; letter-spacing: 0.08em; padding: 7px 9px; position: absolute; text-transform: uppercase; }
+.hobby-copy h2 { font-size: clamp(42px, 5vw, 62px); margin-bottom: 18px; }
+.hobby-tagline { color: var(--accent); font-family: Georgia, "Times New Roman", serif; font-size: clamp(19px, 2vw, 23px) !important; font-style: italic; line-height: 1.4 !important; margin: 0 0 34px; }
+.hobby-copy > p:not(.hobby-tagline) { color: var(--muted); font-size: 16px; line-height: 1.75; margin: 0 0 20px; }
+.tennis-feature { align-items: center; border-top: 1px solid var(--rule); display: grid; gap: clamp(44px, 7vw, 90px); grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr); padding: 90px 0 110px; }
+.tennis-copy h2 { font-size: clamp(42px, 5vw, 62px); margin-bottom: 18px; }
+.tennis-copy > p:not(.section-label):not(.hobby-tagline) { color: var(--muted); font-size: 16px; line-height: 1.75; margin: 0; }
+.tennis-photo { margin: 0; }
+.tennis-photo img { display: block; height: 500px; object-fit: cover; object-position: center 62%; width: 100%; }
+.tennis-photo figcaption { color: var(--muted); font-size: 9px; letter-spacing: 0.05em; margin-top: 9px; text-align: right; text-transform: uppercase; }
+.tennis-photo figcaption a { border-bottom: 1px solid var(--rule); }
+
+.cv-page-only { padding-bottom: 70px; padding-top: 40px; }
+.pdf-frame-wrap { background: #e5e3de; height: max(850px, calc(100vh - 180px)); padding: 14px; }
+.pdf-frame-wrap iframe { border: 0; height: 100%; width: 100%; }
+
+footer { align-items: center; background: var(--ink); color: var(--white); display: flex; font-size: 11px; justify-content: space-between; letter-spacing: 0.06em; min-height: 100px; padding: 0 max(28px, calc((100vw - 1024px) / 2)); text-transform: uppercase; }
+footer a { border-bottom: 1px solid rgba(255,255,255,0.5); padding-bottom: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+@media (max-width: 900px) {
+  .site-header { align-items: flex-start; flex-direction: column; gap: 12px; padding: 18px 24px; }
+  nav { gap: 12px 20px; overflow-x: auto; padding-bottom: 4px; width: 100%; }
+  .profile-grid, .two-column-section { gap: 45px; grid-template-columns: 240px 1fr; }
+  .hobby-feature { gap: 45px; grid-template-columns: 1fr; }
+  .tennis-feature { gap: 45px; grid-template-columns: 1fr; }
+  .hobby-gallery { grid-template-rows: repeat(2, 240px) 260px; }
+  .section-title-row { gap: 45px; grid-template-columns: 240px 1fr; }
+  .publication-list, .paper-list, .teaching-list { margin-left: 285px; }
+  .research-page .publication-list, .research-page .paper-list { margin-left: 0; }
+  .research-page .publication-list { grid-template-columns: 1fr; }
+  .research-card { grid-template-columns: 125px 1fr; }
+}
+
+@media (max-width: 680px) {
+  .page-shell { padding: 0 22px; }
+  .masthead, .page-intro { padding-top: 68px; }
+  h1 { font-size: clamp(50px, 16vw, 82px); }
+  .profile-grid, .two-column-section, .hobby-feature { grid-template-columns: 1fr; }
+  .profile-column { max-width: 300px; }
+  .bio .hello { white-space: normal; }
+  .research-interests, .teaching-interests { white-space: normal; }
+  .section-title-row { gap: 8px; grid-template-columns: 1fr; }
+  .publication-list, .paper-list, .teaching-list { margin-left: 0; }
+  .teaching-list article { gap: 10px; grid-template-columns: 1fr; }
+  .review-grid, .research-page .paper-list { grid-template-columns: 1fr; }
+  .research-card { grid-template-columns: 110px 1fr; }
+  .research-card img { height: 150px; }
+  .hobby-feature { padding-top: 50px; }
+  .hobby-gallery { grid-template-rows: repeat(2, 150px) 175px; }
+  .tennis-feature { padding: 70px 0 85px; }
+  .tennis-photo img { height: 380px; }
+  .cv-page-only { padding-top: 24px; }
+  .pdf-frame-wrap { height: 620px; }
+  footer { align-items: flex-start; flex-direction: column; gap: 18px; padding: 30px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
